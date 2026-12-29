@@ -1,0 +1,23 @@
+<button id="update" class="pwa" type="button" hidden>法條內容有新版，點這裡套用</button>
+<script>
+// 網頁版專用：安裝按鈕、離線、自動更新（APK 不含這段）
+(()=>{
+  const ins=document.createElement('button'),up=document.getElementById('update');let ask=null;
+  ins.id='install';ins.className='pwa';ins.type='button';ins.textContent='安裝到這台裝置';ins.hidden=true;
+  document.querySelector('.wrap').prepend(ins);
+  addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e;ins.hidden=false});
+  addEventListener('appinstalled',()=>{ins.hidden=true});
+  ins.onclick=async()=>{if(!ask)return;const a=ask;ask=null;ins.hidden=true;await a.prompt()};
+  if(!('serviceWorker' in navigator))return;
+  const sw=navigator.serviceWorker;let applying=false;
+  sw.addEventListener('controllerchange',()=>{if(applying)location.reload()});
+  sw.register('sw.js',{updateViaCache:'none'}).then(reg=>{
+    const offer=()=>{if(reg.waiting&&reg.active)up.hidden=false};
+    up.onclick=()=>{if(reg.waiting){applying=true;reg.waiting.postMessage('apply')}else location.reload()};
+    const watch=w=>w&&w.addEventListener('statechange',offer);
+    offer();watch(reg.installing);reg.addEventListener('updatefound',()=>watch(reg.installing));
+    // 一直開著不關的人：回到視窗時檢查，最多一小時一次
+    let last=Date.now();document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-last>36e5){last=Date.now();reg.update().catch(()=>{})}});
+  }).catch(e=>console.warn('離線功能無法啟用',e));
+})();
+</script>

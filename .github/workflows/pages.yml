@@ -1,0 +1,27 @@
+name: 發布網頁版
+# data/ 或網頁改了就更新網頁版，已安裝的人會看到「有新版」
+on:
+  push:
+    branches: [main]
+    paths: ['data/**', 'tools/**', '.github/workflows/pages.yml']
+  workflow_dispatch:
+permissions: { contents: read, pages: write, id-token: write }
+concurrency: { group: pages, cancel-in-progress: false }
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: { name: github-pages, url: '${{ steps.deploy.outputs.page_url }}' }
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/pack_site.py
+      - name: 用 Chrome 確認首頁與民法打得開
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory dist/site & sleep 2
+          dom() { timeout 90 google-chrome --headless=new --no-sandbox --user-data-dir="$(mktemp -d)" --virtual-time-budget=5000 --dump-dom "http://127.0.0.1:8765/$1"; }
+          dom '' > home.html; dom '#/B0000001' > law.html
+          grep -q 'class="nm">民法<' home.html
+          grep -q '<article id="aB0000001-184"' law.html
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: dist/site }
+      - id: deploy
+        uses: actions/deploy-pages@v4
