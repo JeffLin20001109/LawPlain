@@ -143,10 +143,16 @@ function search(raw){
 const idKey=x=>norm(x).replace(/○/g,'〇').replace(/[零〇一二兩三四五六七八九十百千]+/g,n=>cn(n)).replace(/最高行政法院|最高法院|司法院|大法官|會議|解釋|判例|判決|廢|[\s年字第號（）()，,。]/g,'');
 const DOCS=LAWS.flatMap(L=>{if(!L.rela)return[];const at={};L.articles.forEach(a=>{const b=L.rela.by[a.no]||{};for(const t of 'JC')(b[t]||[]).forEach(i=>(at[i]=at[i]||[]).push(a))});
   return Object.entries(L.rela.docs).filter(([i])=>at[i]).map(([i,o])=>({L,o,at:at[i],id:idKey(o.id),t:norm(o.text.join('\n')+'\n'+(o.tr||[]).join('\n'))}))});
+// 同一則判解收錄在兩部法律時，合成一則顯示
 function findDocs(raw,r){
+  const D=docHits(raw,r),m=new Map();
+  for(const d of D.hits){const k=d.id+'|'+d.o.text.join(''),x=m.get(k);m.set(k,x?{...x,at:[...x.at,...d.at]}:d)}
+  return{...D,hits:[...m.values()]};
+}
+function docHits(raw,r){
   let q=norm(raw).trim();if(!q)return{isId:false,hits:[]};
   const f=ALIAS.find(([x])=>q.includes(x)),k=idKey(f?q.replace(f[0],' '):q),n=k.match(/\d+$/);
-  const isId=!/條/.test(q)&&/\d/.test(k)&&(/釋字?|字第|[^\s]字.*號|第.*號$|年.{1,3}字/.test(q)||/^(\d+)?(釋|[台渝鄂滬]?[上抗判再裁]{1,2})\d+$/.test(k));
+  const isId=!/條/.test(q)&&/\d/.test(k)&&(/釋字?|字第|[^\s]字.*號|第.*號$|年.{1,3}字/.test(q)||/^(\d+)?(釋|[台渝鄂滬穗永京桂]?[特簡]?[上抗判再裁非覆附聲]{1,2})\d+$/.test(k));
   const pool=DOCS.filter(d=>r.law?d.L===r.law:!cur||d.L.pcode===cur);
   const byId=()=>pool.filter(d=>d.id===k||d.id.endsWith(k)&&!(/^\d/.test(k)&&/\d/.test(d.id[d.id.length-k.length-1]||''))||(!n&&d.id.startsWith(k)));
   // 只打年份（66年、民國66年、六十六年）：列出那一年的判例與解釋，內文剛好有這幾個字的也算
@@ -154,7 +160,7 @@ function findDocs(raw,r){
   if(y){const yr=cn(y[1]),inYear=d=>+(d.o.date.match(/\d+/)||[])[0]===yr||d.id.match(/^\d+/)?.[0]===String(yr);
     return{isId:false,hits:[...pool.filter(inYear),...pool.filter(d=>!inYear(d)&&d.t.includes(q))]}}
   // 年份＋字別、還沒打號數：66年台上、66年台再字
-  if(/^\d+[台渝鄂滬上抗判再裁]{1,3}$/.test(k)&&/年/.test(q))return{isId:true,hits:pool.filter(d=>d.id.startsWith(k))};
+  if(/^\d+[台渝鄂滬穗永京桂特簡上抗判再裁非覆附聲]{1,4}$/.test(k)&&/年/.test(q))return{isId:true,hits:pool.filter(d=>d.id.startsWith(k))};
   if(isId)return{isId,hits:byId()};
   if(/^\d+$/.test(q))return{isId:false,hits:r.hits.length?[]:byId()};
   if(r.no||!r.terms.length)return{isId:false,hits:[]};
@@ -263,7 +269,7 @@ function run(keep){
     if(browse){h.a.path.forEach((x,i)=>{if(last.slice(0,i+1).join('|')!==h.a.path.slice(0,i+1).join('|')){const id='s'+toc.childNodes.length,e=el('h3','sec',x),t=el('a','',x);e.id=id;t.href='#';t.style.paddingLeft=i*1.2+'em';t.onclick=ev=>{ev.preventDefault();land($(id))};toc.append(t);f.append(e)}});last=h.a.path}
     f.append(card(browse?{a:h.a,why:[]}:h,r.terms,!browse&&!L||!!r.law&&!browse));
   }
-  if(!hits.length&&!home&&!D.hits.length)f.append(el('p','none',D.isId?'沒有收錄這則判例或解釋。目前只收錄民法各條所附的判例與解釋。':r.no?`${B?B.name:'這些法律'}沒有第 ${r.no} 條。`:'找不到相關法條。換個簡單的詞試試，例如「申訴」、「賠償」。'));
+  if(!hits.length&&!home&&!D.hits.length)f.append(el('p','none',D.isId?'沒有收錄這則判例或解釋。目前只收錄'+LAWS.filter(x=>x.rela).map(x=>x.name).join('、')+'各條所附的判例與解釋。':r.no?`${B?B.name:'這些法律'}沒有第 ${r.no} 條。`:'找不到相關法條。換個簡單的詞試試，例如「申訴」、「賠償」。'));
   $('toc').hidden=!(browse&&L&&toc.childNodes.length);$('tocl').replaceChildren(toc);
   if(!hits.length&&!D.hits.length&&L&&v){const d=el('div','all'),b=el('button','','改搜尋全部法律');b.type='button';b.onclick=()=>{keepQ=v;go('')};d.style.justifyContent='center';d.append(b);f.append(d)}
   $('list').replaceChildren(f);
