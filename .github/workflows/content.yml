@@ -1,0 +1,27 @@
+name: 發布法條內容（熱更新）
+# data/ 或網頁改了就上傳新內容，手機 App 會自己下載，不用重裝 APK
+on:
+  push:
+    branches: [main]
+    paths: ['data/**', 'tools/**', '.github/workflows/content.yml']
+  workflow_dispatch:
+permissions: { contents: write }
+concurrency: { group: content, cancel-in-progress: false }
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and upload
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          V=$(git show -s --format=%ct HEAD)
+          python3 tools/pack_content.py "$V" "$GITHUB_REPOSITORY"
+          gh release view content >/dev/null 2>&1 || gh release create content --latest=false --title "法條內容（App 自動下載）" --notes "App 會自動下載，不需要手動下載。"
+          # 內容沒變就不發新版
+          if gh release download content -p version.json -O old.json 2>/dev/null && [ "$(jq -r .sha256 old.json)" = "$(jq -r .sha256 dist/version.json)" ]; then
+            echo "內容沒有變動"; exit 0
+          fi
+          # 先傳內容、最後才傳 version.json，避免手機抓到一半
+          gh release upload content "dist/content-$V.html.gz" --clobber
+          gh release upload content dist/version.json --clobber

@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>白話法條</title>
+<style>
+:root{--bg:#f4f6f7;--card:#fff;--ink:#17252b;--soft:#586a72;--line:#d6dee1;--accent:#0b6472;--tint:#e2f0f2;--mark:#ffe28a;--warn:#7a4b00;--warnbg:#fff3d9}
+@media(prefers-color-scheme:dark){:root{--bg:#10181b;--card:#182327;--ink:#e6eef0;--soft:#9db0b7;--line:#2c3b41;--accent:#74cbd8;--tint:#1d3439;--mark:#6b5410;--warn:#ffd98a;--warnbg:#33290f}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 "Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+header{padding:28px 0 12px}
+h1{font-size:1.6rem;line-height:1.3;margin:0 0 2px}
+.sub{color:var(--soft);font-size:.9rem;margin:0}
+.bar{position:sticky;top:0;z-index:2;background:var(--bg);padding:10px 0;border-bottom:1px solid var(--line)}
+.back{display:inline-block;padding:8px 0;color:var(--accent);text-decoration:none}
+.back:hover,#home a:hover .nm,#tocl a:hover{text-decoration:underline}
+#home{background:var(--card);border:1px solid var(--line);border-radius:8px;margin-bottom:24px}
+#home section{display:grid;grid-template-columns:230px 1fr;padding:14px 18px}
+#home section+section{border-top:1px solid var(--line)}
+#home h2{color:var(--ink);font-weight:700;font-size:1.05rem;padding:6px 12px 6px 0;line-height:1.6}
+#home a{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px;padding:6px 8px;border-radius:6px;color:inherit;text-decoration:none}
+#home a:hover{background:var(--tint)}
+.nm{color:var(--accent);font-size:1.05rem}
+.dots{flex:1;min-width:20px;border-bottom:2px dotted var(--line)}
+.mt{color:var(--soft);font-size:.88rem;font-variant-numeric:tabular-nums}
+#toc{background:var(--card);border:1px solid var(--line);border-radius:8px;margin:0 0 16px}
+#toc summary{padding:10px 16px;cursor:pointer}
+#tocl{padding:0 16px 12px;max-height:60vh;overflow:auto}
+#tocl a{display:block;padding:5px 0;color:var(--accent);text-decoration:none}
+.sec{scroll-margin-top:90px}
+.rela{border-top:1px solid var(--line)}
+.rel{padding:10px 0 12px;border-top:1px solid var(--line)}
+.rel:first-of-type{border-top:0}
+.rid{display:flex;flex-wrap:wrap;gap:2px 12px;align-items:baseline;margin:0 0 4px;font-weight:700}
+.rid a,.rid .lnk{color:var(--accent);font-weight:700}
+.rid small{font-weight:400;color:var(--soft)}
+.void{background:var(--warnbg);color:var(--warn);border:1px solid currentColor;border-radius:4px;padding:0 8px;font-size:.82rem}
+.rel p{margin:0 0 6px;overflow-wrap:anywhere}
+.tr{border:2px dashed var(--warn);border-radius:8px;margin-top:8px}
+.tr summary{cursor:pointer;padding:6px 12px;color:var(--warn);background:var(--warnbg);border-radius:6px;font-size:.88rem;font-weight:700}
+.tr>div{padding:8px 12px 4px}
+.docs{background:var(--card);border:1px solid var(--line);border-radius:8px;margin:0 0 16px;padding:12px 18px}
+.docs h2{margin:0;font-size:1.05rem}
+.at{font-size:.88rem;color:var(--soft)}
+.tip{color:var(--soft);font-size:.85rem;margin:0 0 4px}
+.lnk{font:inherit;color:inherit;background:none;border:0;padding:0;text-align:left;text-decoration:underline;cursor:pointer}
+.sec{font-size:1rem;margin:22px 0 10px;color:var(--soft)}
+article{content-visibility:auto;contain-intrinsic-size:auto 240px}
+.ln.l1 .tx{padding-left:1em}.ln.l2 .tx{padding-left:2em}.ln.l3 .tx{padding-left:3em}
+.law{display:block;font-size:.85rem;color:var(--soft)}
+input{width:100%;font:inherit;font-size:1.1rem;padding:12px 14px;border:2px solid var(--accent);border-radius:8px;background:var(--card);color:var(--ink)}
+input:focus-visible,summary:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.try{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
+:is(.try,.all) button{font:inherit;font-size:.9rem;min-height:40px;padding:4px 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);cursor:pointer}
+:is(.try,.all) button:hover{border-color:var(--accent)}
+.note{background:var(--warnbg);color:var(--warn);border-radius:8px;padding:10px 14px;font-size:.92rem;margin:14px 0}
+.note a{color:inherit}
+#count{margin:16px 0 8px;color:var(--soft);font-size:.95rem}
+article{background:var(--card);border:1px solid var(--line);border-radius:8px;margin:0 0 16px;overflow:hidden;scroll-margin-top:90px}
+article{display:grid;grid-template-columns:120px 1fr}
+.top{padding:8px 0 8px 8px}
+.fold{font:inherit;color:inherit;background:none;border:0;border-radius:6px;padding:6px 8px;min-height:40px;cursor:pointer;text-align:left;white-space:nowrap}
+.fold::before{content:"";display:inline-block;width:.45em;height:.45em;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(-45deg);margin-right:.6em;vertical-align:.12em}
+.fold[aria-expanded=true]::before{transform:rotate(45deg);vertical-align:.25em}
+.fold:hover{text-decoration:underline}
+[hidden]{display:none!important}
+.all{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+h2{font-size:1.1rem;font-weight:500;margin:0;color:var(--accent);line-height:1.75}
+.why{display:block;color:var(--accent);font-size:.85rem;padding:12px 18px 0}
+.blk{padding:6px 18px}
+.body{padding:2px 0 8px}
+.plain{background:var(--tint);border-top:1px solid var(--line)}
+.lab{font-size:.8rem;font-weight:700;color:var(--soft);margin:0 0 0 -8px}
+.lab .fold{white-space:normal}
+.ln{display:grid;grid-template-columns:28px 1fr;margin:0 0 6px;overflow-wrap:anywhere}
+.ln:last-child{margin-bottom:0}
+.no{font-style:italic;color:var(--soft)}
+ul{margin:4px 0 0;padding-left:1.2em}
+mark{background:var(--mark);color:inherit;border-radius:2px}
+.none{padding:28px 16px;text-align:center;color:var(--soft)}
+footer{color:var(--soft);font-size:.88rem;padding:8px 0 40px}
+footer a{color:var(--accent)}
+@media(max-width:700px){article{grid-template-columns:1fr}.top{padding:6px 8px}#home section{grid-template-columns:1fr;padding:10px 10px}#home h2{padding:2px 8px}.dots{display:none}#home .nm{width:100%}.why{padding:4px 16px 0}.blk{padding:4px 16px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><a class="back" id="back" href="#/">← 所有法律</a><h1 id="h1">白話法條</h1><p class="sub" id="sub"></p></header>
+<div class="bar"><input id="q" type="search" autocomplete="off" aria-label="搜尋法條" placeholder="輸入條號、條文字句或情境，例如：民法第184條、假扣押"></div>
+<div class="try" id="try"></div>
+<p class="note">所有白話（含判例、大法官解釋、相關法條）都是 AI 做的<b>非正統翻譯</b>，待人工確認，不是法律意見，引用請用原文。</p>
+<p id="count" role="status"></p>
+<div class="all" id="all"></div>
+<p class="note" id="notice" hidden></p>
+<nav id="home" aria-label="所有法律"></nav>
+<details id="toc"><summary>目錄</summary><div id="tocl"></div></details>
+<main id="list"></main>
+<div class="all" id="more"></div>
+<footer>原文來源：<a id="src">全國法規資料庫</a>（<span id="date"></span> 擷取）。</footer>
+</div>
+<script>
+const LAWS=/*DATA*/null, $=i=>document.getElementById(i);
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const norm=s=>s.toLowerCase().replace(/[０-９]/g,c=>String.fromCharCode(c.charCodeAt(0)-65248)).replace(/臺/g,'台');
+const ALL=[];
+LAWS.forEach((L,i)=>L.articles.forEach(a=>{a.L=L;a.k=L.pcode+'-'+a.no;a.i=ALL.length;a.o=norm(a.lines.join('\n'));a.p=norm((a.plain||[]).join('\n'));a.h=norm(a.path.join(' '));a.hn=a.path.map(x=>norm(x).replace(/^第.*?[編章節款目]\s*/,''));ALL.push(a)}));
+const ALIAS=LAWS.flatMap(L=>L.alias.map(x=>[norm(x),L])).sort((x,y)=>y[0].length-x[0].length);
+const NUM='[\\d零〇一二兩三四五六七八九十百千]+';
+const R1=new RegExp(`第?\\s*(${NUM})(?:\\s*[-之]\\s*(${NUM}))?\\s*條(?:\\s*之\\s*(${NUM}))?`),R2=/^第?\s*(\d+)(?:\s*[-之]\s*(\d+))?$/;
+function cn(s){if(/^\d+$/.test(s))return +s;if(!/[十百千]/.test(s))return +[...s].map(c=>'零一二三四五六七八九'.indexOf(c==='〇'?'零':c==='兩'?'二':c)).join('');let t=0,n=0;for(const c of s){const i='零一二三四五六七八九'.indexOf(c);if(i>=0)n=i;else{t+=(n||1)*({十:10,百:100,千:1000}[c]||0);n=0}}return t+n}
+let cur='',jump=''; // cur：目前在哪部法律的頁面（空字串＝整理頁）
+const go=p=>{const h='#/'+p;location.hash===h?route():location.hash=h};
+const inScope=a=>!cur||a.L.pcode===cur;
+function search(raw){
+  let q=norm(raw).trim(),law=null,no=null;
+  const f=ALIAS.find(([x])=>q.includes(x)); if(f){law=f[1];q=q.replace(f[0],' ').trim()}
+  const m=q.match(R1)||q.match(R2);
+  if(m){no=String(cn(m[1]));const s=m[2]||m[3];if(s)no+='-'+cn(s);q=q.replace(m[0],' ').trim()}
+  q=q.replace(/^的\s*/,'');
+  // 有寫法律名稱就只找那部；沒寫則依上方選單
+  const pool=ALL.filter(a=>law?a.L===law:inScope(a));
+  if(!q)return{terms:[],law,no,hits:pool.filter(a=>!no||a.no===no).map(a=>({a,s:0,why:no?['條號']:law?['法律名稱']:[]}))};
+  const terms=q.split(/[\s，,、。？?！!]+/).filter(Boolean),hits=[];
+  const sit=new Map(LAWS.map(L=>[L,L.sit.filter(s=>s.words.some(w=>q.includes(norm(w)))||(s.exact||[]).includes(q))]));
+  const one=law||LAWS.find(L=>L.pcode===cur);
+  const addSit=(a,f)=>{for(const c of sit.get(a.L)){const i=c.articles.indexOf(a.no);if(i>=0)f([12-2*i,c.name])}};
+  for(const a of pool){
+    let s=0;const why=[];
+    if(terms.every(t=>a.o.includes(t)||a.p.includes(t))){s+=10+Math.min(5,terms.reduce((n,t)=>n+a.o.split(t).length+a.p.split(t).length-2,0)/3);why.push('條文字句')}
+    if(a.hn.includes(q)){s=16;why.push('章節名稱')} // 章節名稱完全相同：整節依條號列出
+    else if(terms.every(t=>a.h.includes(t))){s+=9;why.push('章節名稱')}
+    if(one===a.L)addSit(a,x=>{s+=x[0];why.push(x[1])});
+    if(no&&a.no===no){s+=100;why.unshift('條號')}
+    if(s)hits.push({a,s,why});
+  }
+  // 跨法搜尋時，情境詞只在找不到條文字句或章節時才用，避免混入無關法律
+  if(!one&&!hits.length)for(const a of pool){let s=0;const why=[];addSit(a,x=>{s+=x[0];why.push(x[1])});if(s)hits.push({a,s,why})}
+  hits.sort((x,y)=>y.s-x.s||x.a.i-y.a.i);
+  return{hits,terms,law,no};
+}
+// 判例、大法官解釋：可用字號（78年台上字第2062號、台上2062、釋字736、國字數字皆可）或內容字句搜尋
+const idKey=x=>norm(x).replace(/○/g,'〇').replace(/[零〇一二兩三四五六七八九十百千]+/g,n=>cn(n)).replace(/最高行政法院|最高法院|司法院|大法官|會議|解釋|判例|判決|廢|[\s年字第號（）()，,。]/g,'');
+const DOCS=LAWS.flatMap(L=>{if(!L.rela)return[];const at={};L.articles.forEach(a=>{const b=L.rela.by[a.no]||{};for(const t of 'JC')(b[t]||[]).forEach(i=>(at[i]=at[i]||[]).push(a))});
+  return Object.entries(L.rela.docs).filter(([i])=>at[i]).map(([i,o])=>({L,o,at:at[i],id:idKey(o.id),t:norm(o.text.join('\n')+'\n'+(o.tr||[]).join('\n'))}))});
+function findDocs(raw,r){
+  let q=norm(raw).trim();if(!q)return{isId:false,hits:[]};
+  const f=ALIAS.find(([x])=>q.includes(x)),k=idKey(f?q.replace(f[0],' '):q),n=k.match(/\d+$/);
+  const isId=!/條/.test(q)&&/\d/.test(k)&&(/釋字?|字第|[^\s]字.*號|第.*號$|年.{1,3}字/.test(q)||/^(\d+)?(釋|[台渝鄂滬]?[上抗判再裁]{1,2})\d+$/.test(k));
+  const pool=DOCS.filter(d=>r.law?d.L===r.law:!cur||d.L.pcode===cur);
+  const byId=()=>pool.filter(d=>d.id===k||d.id.endsWith(k)&&!(/^\d/.test(k)&&/\d/.test(d.id[d.id.length-k.length-1]||''))||(!n&&d.id.startsWith(k)));
+  // 只打年份（66年、民國66年、六十六年）：列出那一年的判例與解釋，內文剛好有這幾個字的也算
+  const y=q.replace(/^民國\s*/,'').match(new RegExp(`^(${NUM})\\s*年度?$`));
+  if(y){const yr=cn(y[1]),inYear=d=>+(d.o.date.match(/\d+/)||[])[0]===yr||d.id.match(/^\d+/)?.[0]===String(yr);
+    return{isId:false,hits:[...pool.filter(inYear),...pool.filter(d=>!inYear(d)&&d.t.includes(q))]}}
+  // 年份＋字別、還沒打號數：66年台上、66年台再字
+  if(/^\d+[台渝鄂滬上抗判再裁]{1,3}$/.test(k)&&/年/.test(q))return{isId:true,hits:pool.filter(d=>d.id.startsWith(k))};
+  if(isId)return{isId,hits:byId()};
+  if(/^\d+$/.test(q))return{isId:false,hits:r.hits.length?[]:byId()};
+  if(r.no||!r.terms.length)return{isId:false,hits:[]};
+  return{isId:false,hits:pool.filter(d=>r.terms.every(t=>d.t.includes(t)))};
+}
+let docOpen=null; // null＝自動：沒有條文結果時展開
+function docBlock(D,terms,auto){
+  const w=el('section','docs'),b=el('button','fold',`判例與大法官解釋（${D.hits.length} 則）`),d=el('div');b.type='button';
+  const show=()=>{const o=docOpen??auto;b.setAttribute('aria-expanded',o);d.hidden=!o;
+    if(o&&!d.firstChild){d.append(el('p','tip',RT[0][2]));D.hits.forEach(h=>{const x=relDoc(h.o,terms),p=el('p','at','收錄於：');
+      h.at.forEach((a,i)=>{if(i)p.append('、');p.append(jumpBtn(`${a.L.name}第 ${a.no} 條`,a.k,a.L.pcode))});x.children[0].after(p);d.append(x)})}};
+  b.onclick=()=>{docOpen=!(docOpen??auto);show()};show();const h=el('h2');h.append(b);w.append(h,d);return w;
+}
+function put(e,text,terms){
+  const n=norm(text);let i=0;
+  while(i<text.length){let b=-1,l=0;for(const t of terms){const k=n.indexOf(t,i);if(k>=0&&(b<0||k<b)){b=k;l=t.length}}
+    if(b<0)break;e.append(text.slice(i,b),el('mark','',text.slice(b,b+l)));i=b+l}
+  e.append(text.slice(i));
+}
+const closed=new Set(), KINDS=[['a','條文'],['o','原文'],['p','白話']];
+// 摺疊按鈕：key 例如 aB0000001-14（整條）、o…（原文）、p…（白話）
+function fold(key,label,body){
+  const b=el('button','fold',label);b.type='button';
+  const show=()=>{const o=!closed.has(key);b.setAttribute('aria-expanded',o);body.hidden=!o};
+  b.onclick=()=>{closed.has(key)?closed.delete(key):closed.add(key);show();bulk()};
+  show();return b;
+}
+let shown=[];
+function bulk(){
+  const kinds=KINDS.filter(([k])=>k!=='p'||shown.some(a=>a.plain));
+  $('all').replaceChildren(...kinds.map(([k,name],i)=>{
+    const open=shown.some(a=>!closed.has(k+a.k)),b=el('button','',(open?'收合':'展開')+'全部'+name);b.type='button';
+    b.onclick=()=>{shown.forEach(a=>open?closed.add(k+a.k):closed.delete(k+a.k));run(true);$('all').children[i].focus()};
+    return b}));
+}
+function block(cls,label,lines,a,terms){
+  const w=el('div','blk '+cls),d=el('div','body'),lab=el('div','lab');let n=0;
+  lab.append(fold((cls==='orig'?'o':'p')+a.k,label,d));w.append(lab,d);
+  lines.forEach((t,i)=>{
+    const r=el('div','ln'+(a.lv[i]?' l'+Math.max(1,a.lv[i]/2-1):'')),x=el('div','tx');
+    const [h,...sub]=t.split('\n- ');put(x,h,terms);
+    if(sub.length){const u=el('ul');sub.forEach(y=>{const li=el('li');put(li,y,terms);u.append(li)});x.append(u)}
+    r.append(el('span','no',a.para[i]?++n:''),x);d.append(r)});
+  return w;
+}
+function card({a,why},terms,withLaw){
+  const c=el('article'),t=el('div','top'),m=el('div','main'),h=el('h2');c.id='a'+a.k;
+  h.append(fold('a'+a.k,`第 ${a.no} 條`,m));t.append(h);
+  if(withLaw){const w=el('span','why'),b=el('button','lnk',a.L.name+(a.path.length?'　'+a.path.join('　'):''));b.type='button';b.title='到這部法律中查看前後條文';b.onclick=()=>{mark();history.replaceState({...history.state,q:$('q').value},'');jump='a'+a.k;go(a.L.pcode)};w.append(b);m.append(w)}
+  if(why.length)m.append(el('span','why','符合：'+why.join('、')));
+  m.append(block('orig','原文',a.lines,a,terms));
+  if(a.plain)m.append(block('plain','白話（AI 翻譯，待人工確認）',a.plain,a,terms));
+  relaBlocks(a,m);
+  c.append(t,m);return c;
+}
+const RT=[['J','判例','判例可能已不再適用，引用前請到司法院查證。文中的 □ 是官網無法顯示的字。'],['C','大法官解釋',''],['L','相關法條','']], opened=new Set();
+// 判例、大法官解釋、相關法條：預設收合，點開才產生內容
+function relaBlocks(a,m){
+  const R=a.L.rela,by=R&&R.by[a.no];if(!by)return;
+  for(const [t,name,tip] of RT){
+    const ids=by[t];if(!ids||!ids.length)continue;
+    const w=el('div','blk rela'),lab=el('div','lab'),d=el('div','body'),key=t+a.k,b=el('button','fold',`${name}（${ids.length}）`);b.type='button';
+    const show=()=>{const o=opened.has(key);b.setAttribute('aria-expanded',o);d.hidden=!o;
+      if(o&&!d.firstChild){if(tip)d.append(el('p','tip',tip));ids.forEach(i=>d.append(t==='L'?relLaw(R.laws[i],i):relDoc(R.docs[i])))}};
+    b.onclick=()=>{opened.has(key)?opened.delete(key):opened.add(key);show()};
+    show();lab.append(b);w.append(lab,d);m.append(w);
+  }
+}
+function trans(tr,terms=[]){
+  const d=el('details','tr'),x=el('div');d.open=true;
+  d.append(el('summary','','⚠ 非正統翻譯：AI 白話，非官方文字，請勿引用'),x);tr.forEach(t=>{const y=el('p');put(y,t.replace(/\n- /g,'　・'),terms);x.append(y)});return d;
+}
+function relDoc(o,terms=[]){
+  const d=el('div','rel'),h=el('p','rid'),l=el('a','',o.id);l.href=o.url;l.target='_blank';l.rel='noopener';
+  h.append(l,el('small','',o.date));if(o.void)h.append(el('span','void','官網標示：廢'));
+  d.append(h);o.text.forEach(t=>{const x=el('p');put(x,t,terms);d.append(x)});if(o.tr)d.append(trans(o.tr,terms));return d;
+}
+// 跳到某一條；同一部法律內網址不變，要自己加一筆瀏覽紀錄
+function jumpBtn(name,k,pc){
+  const b=el('button','lnk',name);b.type='button';
+  b.onclick=()=>{mark();history.replaceState({...history.state,q:$('q').value},'');jump='a'+k;if(pc===cur){history.pushState(null,'',location.href);route()}else go(pc)};return b;
+}
+const BYK=new Map(ALL.map(a=>[a.k,a]));
+function relLaw(o,k){
+  const d=el('div','rel'),h=el('p','rid'),a=BYK.get(k),name=`${o.law} 第 ${o.no} 條`;
+  if(a)h.append(jumpBtn(name,k,o.pc));
+  else{const l=el('a','',name);l.href=`https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=${o.pc}&flno=${o.no}`;l.target='_blank';l.rel='noopener';h.append(l)}
+  d.append(h);(a?a.lines:o.lines).forEach(t=>d.append(el('p','',t)));if(o.tr)d.append(trans(o.tr));return d;
+}
+const PAGE=60;let limit=PAGE;
+function run(keep){
+  if(!keep)limit=PAGE;
+  const v=$('q').value.trim(),r=search(v),D=findDocs(v,r),L=LAWS.find(x=>x.pcode===cur),browse=!v||(!D.isId&&r.law&&!r.no&&!r.terms.length),B=r.law||L;
+  const home=!v&&!L;$('home').hidden=!home;$('try').hidden=!home;$('back').hidden=!L;$('h1').textContent=L?L.name:'白話法條';document.title=(L?L.name+'｜':'')+'白話法條';
+  $('q').placeholder=L?`在${L.name}中搜尋條號、字句或判例字號`:'搜尋全部法律，例如：民法第184條、假扣押';
+  const hits=home||D.isId?[]:r.hits, cut=browse?hits.length:limit, view=hits.slice(0,cut);
+  shown=view.map(h=>h.a);
+  $('sub').textContent=B?`${L?'':B.name+'：'}${B.articles.length.toLocaleString()} 條，${B.date?'最後修正 '+B.date+'，':''}${B.articles.filter(a=>a.plain).length||'尚無'}${B.articles.some(a=>a.plain)?' 條有':''}白話`
+    :`${LAWS.length} 部法律，共 ${ALL.length.toLocaleString()} 條，${ALL.filter(a=>a.plain).length||'尚無'}${ALL.some(a=>a.plain)?' 條有':''}白話`;
+  $('count').textContent=home?'':browse?`全部 ${hits.length.toLocaleString()} 條`:(D.isId?`找到 ${D.hits.length} 則`:`找到 ${hits.length.toLocaleString()} 條`+(D.hits.length?`、判例與解釋 ${D.hits.length} 則`:''))+(hits.length>cut?`，先顯示最相關的 ${cut} 條`:'');
+  $('notice').hidden=!(L&&L.notice);$('notice').textContent=L&&L.notice?'官方註記：'+L.notice:'';
+  bulk();if(!shown.length)$('all').replaceChildren();
+  const f=document.createDocumentFragment();let last=[];const toc=document.createDocumentFragment();
+  if(D.hits.length)f.append(docBlock(D,D.isId?[]:r.terms,!hits.length));
+  for(const h of view){
+    if(browse){h.a.path.forEach((x,i)=>{if(last.slice(0,i+1).join('|')!==h.a.path.slice(0,i+1).join('|')){const id='s'+toc.childNodes.length,e=el('h3','sec',x),t=el('a','',x);e.id=id;t.href='#';t.style.paddingLeft=i*1.2+'em';t.onclick=ev=>{ev.preventDefault();land($(id))};toc.append(t);f.append(e)}});last=h.a.path}
+    f.append(card(browse?{a:h.a,why:[]}:h,r.terms,!browse&&!L||!!r.law&&!browse));
+  }
+  if(!hits.length&&!home&&!D.hits.length)f.append(el('p','none',D.isId?'沒有收錄這則判例或解釋。目前只收錄民法各條所附的判例與解釋。':r.no?`${B?B.name:'這些法律'}沒有第 ${r.no} 條。`:'找不到相關法條。換個簡單的詞試試，例如「申訴」、「賠償」。'));
+  $('toc').hidden=!(browse&&L&&toc.childNodes.length);$('tocl').replaceChildren(toc);
+  if(!hits.length&&!D.hits.length&&L&&v){const d=el('div','all'),b=el('button','','改搜尋全部法律');b.type='button';b.onclick=()=>{keepQ=v;go('')};d.style.justifyContent='center';d.append(b);f.append(d)}
+  $('list').replaceChildren(f);
+  const b=el('button','',`再顯示 ${Math.min(PAGE,hits.length-cut)} 條`);b.type='button';b.onclick=()=>{limit+=PAGE;run(true)};
+  $('more').replaceChildren(...(hits.length>cut?[b]:[]));
+  $('src').href=B?B.source:'https://law.moj.gov.tw/';$('date').textContent=(B||LAWS[0]).fetched;
+}
+// 搜尋時打開條文層，避免結果只剩條號；原文／白話維持使用者的設定
+const find=()=>{docOpen=null;for(const k of [...closed])if(k[0]==='a')closed.delete(k);run()};
+let tm;$('q').addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(find,150)});
+[...new Set(LAWS.map(x=>x.subject))].forEach((sub,i)=>{
+  const g=el('section'),d=el('div');g.append(el('h2','','一二三四五六七八九十'[i]+'、'+sub),d);
+  LAWS.filter(x=>x.subject===sub).forEach(x=>{const n=x.articles.filter(a=>a.plain).length,a=el('a');a.href='#/'+x.pcode;
+    a.append(el('span','nm',x.name),el('span','dots'),el('span','mt',`${x.articles.length.toLocaleString()} 條`+(n?`（白話 ${n.toLocaleString()} 條）`:'')),el('span','mt',x.date.replace(/\s/g,'').replace(/^民國/,'').replace(/年0?|月0?/g,'.').replace('日','')+' 修正'));d.append(a)});
+  $('home').append(g);
+});
+for(const t of ['民法第184條','假扣押','侵權行為','消滅時效','78年台上字第2062號']){const b=el('button','',t);b.type='button';b.onclick=()=>{$('q').value=t;find()};$('try').append(b)}
+let keepQ='';
+// 網址 #/法律代碼 決定頁面，瀏覽器的上一頁也能用
+// 沒顯示過的條文高度是估計值，捲過去後位置會變，所以連續校正幾個畫面
+function land(e){let n=0;e.style.contentVisibility='visible';const go=()=>{if(!e.isConnected)return;e.scrollIntoView();if(++n<6)requestAnimationFrame(go)};go()}
+function route(){
+  const p=location.hash.replace(/^#\/?/,'');cur=LAWS.some(x=>x.pcode===p)?p:'';
+  $('q').value=keepQ||(history.state&&history.state.q)||'';keepQ=''; // 按上一頁時還原搜尋字
+  $('toc').open=false;const st=!jump&&history.state||{};
+  if(jump)closed.delete(jump);
+  run();const e=jump&&$(jump);jump='';
+  if(st.at&&$(st.at)){let n=0;const put=()=>{const x=$(st.at);if(!x)return;x.style.contentVisibility='visible';scrollBy(0,x.getBoundingClientRect().top-st.off);if(++n<4)requestAnimationFrame(put)};put()}
+  else if(e)land(e);else scrollTo(0,0);
+}
+// 記住看到哪一條、偏移多少，按上一頁時回到同一個位置
+history.scrollRestoration='manual';
+function mark(){
+  const a=[...document.querySelectorAll('#list article')].find(x=>x.getBoundingClientRect().bottom>90);
+  history.replaceState({...history.state,at:a&&scrollY>0?a.id:'',off:a?a.getBoundingClientRect().top:0},'');
+}
+let sm;addEventListener('scroll',()=>{clearTimeout(sm);sm=setTimeout(mark,120)},{passive:true});
+addEventListener('hashchange',route);
+// 同一部法律內跳條文時網址不變，只有 popstate
+addEventListener('popstate',()=>{if(location.hash.replace(/^#\/?/,'')===cur)route()});route();
+</script>
+</body>
+</html>

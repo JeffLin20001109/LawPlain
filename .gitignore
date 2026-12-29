@@ -1,0 +1,10 @@
+cache/
+web/index.html
+dist/
+__pycache__/
+android-signing/
+android/.gradle/
+android/**/build/
+android/local.properties
+android/app/src/main/assets/
+.claude/
