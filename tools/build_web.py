@@ -34,5 +34,6 @@ for meta in metas:
     total += len(law["articles"]); laws.append(law)
 blob = json.dumps(laws, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
 html = open("tools/template.html", encoding="utf-8").read().replace("/*DATA*/null", blob)
+os.makedirs("web", exist_ok=True)
 open("web/index.html", "w", encoding="utf-8").write(html)
 print(f"已產生 web/index.html：{len(laws)} 部 {total} 條，{done} 條有白話，{len(html.encode())/1e6:.1f} MB")
