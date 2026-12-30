@@ -24,8 +24,21 @@ h1{font-size:1.6rem;line-height:1.3;margin:0 0 2px}
 .nm{color:var(--accent);font-size:1.05rem}
 .dots{flex:1;min-width:20px;border-bottom:2px dotted var(--line)}
 .mt{color:var(--soft);font-size:.88rem;font-variant-numeric:tabular-nums}
-#toc{background:var(--card);border:1px solid var(--line);border-radius:8px;margin:0 0 16px}
-#toc summary{padding:10px 16px;cursor:pointer}
+#toc,#his{background:var(--card);border:1px solid var(--line);border-radius:8px;margin:0 0 16px}
+#toc summary,#his>summary{padding:10px 16px;cursor:pointer}
+#hisl{padding:0 16px 12px}
+#hisl .tip a{color:var(--accent)}
+.hv{border-top:1px solid var(--line)}
+.hv>summary{padding:10px 0;cursor:pointer;overflow-wrap:anywhere}
+.hv>summary b{color:var(--accent);margin-right:12px}
+.hv>div{padding:0 0 12px 18px}
+.hr{display:grid;grid-template-columns:4em 1fr;margin:0 0 6px}
+.hr>b{color:var(--soft);font-weight:700}
+.hr>div{overflow-wrap:anywhere}
+.hr .lnk{color:var(--accent);padding:2px 0}
+.raw{margin:4px 0 0;font-size:.88rem;color:var(--soft)}
+.raw summary{cursor:pointer;padding:4px 0}
+.raw p{margin:0}
 #tocl{padding:0 16px 12px;max-height:60vh;overflow:auto}
 #tocl a{display:block;padding:5px 0;color:var(--accent);text-decoration:none}
 .sec{scroll-margin-top:90px}
@@ -95,6 +108,7 @@ footer a{color:var(--accent)}
 <p class="note" id="notice" hidden></p>
 <nav id="home" aria-label="所有法律"></nav>
 <details id="toc"><summary>目錄</summary><div id="tocl"></div></details>
+<details id="his"><summary></summary><div id="hisl"></div></details>
 <main id="list"></main>
 <div class="all" id="more"></div>
 <footer>原文來源：<a id="src">全國法規資料庫</a>（<span id="date"></span> 擷取）。</footer>
@@ -250,6 +264,28 @@ function relLaw(o,k){
   else{const l=el('a','',name);l.href=`https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=${o.pc}&flno=${o.no}`;l.target='_blank';l.rel='noopener';h.append(l)}
   d.append(h);(a?a.lines:o.lines).forEach(t=>d.append(el('p','',t)));if(o.tr)d.append(trans(o.tr));return d;
 }
+// 修改歷史：官網沿革逐次列出，條號可點到現行條文
+let hisOf=null;
+function history_(L){
+  const H=L&&L.his;$('his').hidden=!H;if(!H||hisOf===L)return;hisOf=L;$('his').open=false;
+  $('his').firstElementChild.textContent=`修改歷史（${H.items.length} 筆）`;
+  const src=el('a','','全國法規資料庫沿革');src.href=H.source;src.target='_blank';src.rel='noopener';
+  const tip=el('p','tip','由新到舊，依官網沿革整理。點條號會跳到現行條文，不是修正前的舊條文。沒列施行日的，是官網沿革沒有寫。來源：');tip.append(src);
+  $('hisl').replaceChildren(tip,...H.items.map(h=>{
+    const d=el('details','hv'),s=el('summary'),x=el('div');
+    s.append(el('b','',h.ev[0].date),[...new Set(h.ev.flatMap(e=>[...e.do.map(o=>o[0]),...e.other.map(o=>o.slice(0,2))]))].join('、')+(h.ev.length>1?`（${h.ev.length} 道命令）`:''));
+    d.append(s,x);
+    h.ev.forEach(e=>{
+      if(h.ev.length>1)x.append(el('p','at',e.date+' 公布'));
+      const row=(k,f)=>{const r=el('div','hr'),v=el('div');f(v);r.append(el('b','',k),v);x.append(r)};
+      e.do.forEach(([k,l])=>row(k,v=>{
+        if(typeof l==='string')return v.append(l);
+        v.append('第 ');l.forEach((n,i)=>{if(i)v.append('、');n.split('～').forEach((m,j)=>{if(j)v.append('～');v.append(jumpBtn(m,L.pcode+'-'+m,L.pcode))})});v.append(' 條')}));
+      if(e.other.length)row('章節',v=>v.append(e.other.join('；')));
+      if(e.eff.length)row('施行',v=>v.append(e.eff.join('；')));
+    });
+    const r=el('details','raw');r.append(el('summary','','官網原文'),el('p','',h.raw));x.append(r);return d}));
+}
 const PAGE=60;let limit=PAGE;
 function run(keep){
   if(!keep)limit=PAGE;
@@ -270,6 +306,7 @@ function run(keep){
     f.append(card(browse?{a:h.a,why:[]}:h,r.terms,!browse&&!L||!!r.law&&!browse));
   }
   if(!hits.length&&!home&&!D.hits.length)f.append(el('p','none',D.isId?'沒有收錄這則判例或解釋。目前只收錄'+LAWS.filter(x=>x.rela&&Object.keys(x.rela.docs).length).map(x=>x.name).join('、')+'各條所附的判例與解釋。':r.no?`${B?B.name:'這些法律'}沒有第 ${r.no} 條。`:'找不到相關法條。換個簡單的詞試試，例如「申訴」、「賠償」。'));
+  history_(browse?L:null);
   $('toc').hidden=!(browse&&L&&toc.childNodes.length);$('tocl').replaceChildren(toc);
   if(!hits.length&&!D.hits.length&&L&&v){const d=el('div','all'),b=el('button','','改搜尋全部法律');b.type='button';b.onclick=()=>{keepQ=v;go('')};d.style.justifyContent='center';d.append(b);f.append(d)}
   $('list').replaceChildren(f);

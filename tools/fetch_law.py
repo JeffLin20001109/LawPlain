@@ -12,7 +12,7 @@ sq = lambda t: re.sub(r"\s", "", t)
 name = re.search(r"<title>\s*([^<]*?)-全國", page).group(1).strip()
 date = re.search(r"(?:修正|公布)日期：?\s*(?:<[^>]+>\s*)*(民國[^<]+日)", page)
 head = page[:page.index('class="law-reg-content"')]
-notice = re.sub(r"\s+", " ", " ".join(txt(x) for x in re.findall(r">([^<]*(?:尚未生效|未定施行|施行日期)[^<]*)<", head))).strip()
+notice = re.sub(r"\s+", " ", " ".join(txt(x) for x in re.findall(r">([^<]*(?:尚未生效|未定施行|施行日期|後施行)[^<]*)<", head))).strip()
 content = page[page.index('class="law-reg-content"'):]
 arts, path, warn = [], [], []
 for m in re.finditer(r'<div class="h3 char-(\d+)"[^>]*>(.*?)</div>|<div class="col-no"[^>]*>(.*?)</div>\s*<div class="col-data"[^>]*>(.*?)(?=<div class="row"|<div class="h3 |\Z)', content, re.S):

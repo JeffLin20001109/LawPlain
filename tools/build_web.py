@@ -10,7 +10,7 @@ extra = O("data/extra.plain.json", {})   # 尚未整部翻譯的相關法條譯�
 plains = {c: O(f"data/{c}.plain.json", {}) for c in have}
 for meta in metas:
     c = meta["pcode"]; law = {**J(f"data/{c}.json"), **meta}
-    plain = O(f"data/{c}.plain.json", {}); law["sit"] = O(f"data/{c}.situations.json", [])
+    plain = O(f"data/{c}.plain.json", {}); law["sit"] = O(f"data/{c}.situations.json", []); law["his"] = O(f"data/{c}.history.json", None)
     nos = {a["no"] for a in law["articles"]}
     assert not set(plain) - nos and all(n in nos for s in law["sit"] for n in s["articles"]), c
     for a in law["articles"]:
