@@ -269,7 +269,7 @@ function run(keep){
     if(browse){h.a.path.forEach((x,i)=>{if(last.slice(0,i+1).join('|')!==h.a.path.slice(0,i+1).join('|')){const id='s'+toc.childNodes.length,e=el('h3','sec',x),t=el('a','',x);e.id=id;t.href='#';t.style.paddingLeft=i*1.2+'em';t.onclick=ev=>{ev.preventDefault();land($(id))};toc.append(t);f.append(e)}});last=h.a.path}
     f.append(card(browse?{a:h.a,why:[]}:h,r.terms,!browse&&!L||!!r.law&&!browse));
   }
-  if(!hits.length&&!home&&!D.hits.length)f.append(el('p','none',D.isId?'沒有收錄這則判例或解釋。目前只收錄'+LAWS.filter(x=>x.rela).map(x=>x.name).join('、')+'各條所附的判例與解釋。':r.no?`${B?B.name:'這些法律'}沒有第 ${r.no} 條。`:'找不到相關法條。換個簡單的詞試試，例如「申訴」、「賠償」。'));
+  if(!hits.length&&!home&&!D.hits.length)f.append(el('p','none',D.isId?'沒有收錄這則判例或解釋。目前只收錄'+LAWS.filter(x=>x.rela&&Object.keys(x.rela.docs).length).map(x=>x.name).join('、')+'各條所附的判例與解釋。':r.no?`${B?B.name:'這些法律'}沒有第 ${r.no} 條。`:'找不到相關法條。換個簡單的詞試試，例如「申訴」、「賠償」。'));
   $('toc').hidden=!(browse&&L&&toc.childNodes.length);$('tocl').replaceChildren(toc);
   if(!hits.length&&!D.hits.length&&L&&v){const d=el('div','all'),b=el('button','','改搜尋全部法律');b.type='button';b.onclick=()=>{keepQ=v;go('')};d.style.justifyContent='center';d.append(b);f.append(d)}
   $('list').replaceChildren(f);
