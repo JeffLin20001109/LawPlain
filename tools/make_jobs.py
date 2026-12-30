@@ -23,7 +23,7 @@ for i,j in enumerate(jobs,1): W(j,f'cache/job/{pre}{i:02}.json');print(f'{pre}{i
 have_laws={m['pcode'] for m in J('data/laws.json')};ex=J('data/extra.plain.json');need={}
 for k,v in R['laws'].items():
     c,no=k.split('-',1);p=f'data/{c}.plain.json'
-    if k in ex or v['lines']==['（刪除）'] or (c in have_laws and os.path.exists(p) and no in J(p)): continue
+    if c==pc or k in ex or v['lines']==['（刪除）'] or (c in have_laws and os.path.exists(p) and no in J(p)): continue
     need[k]=v['lines']
 W(need,f'cache/job/law{pre}1.json');W(done,f'data/{pc}.doc_plain.json');W(dup,f'cache/job/{pre}dup.json')
 print('判解',len(D),'沿用',len(done),'重複',len(dup),'待翻',len(todo),tot,'字；相關法條',len(R['laws']),'待翻',len(need),size(need),'字')

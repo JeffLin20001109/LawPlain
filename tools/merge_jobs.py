@@ -5,6 +5,7 @@ pc, pre = sys.argv[1:3]; J = lambda p: json.load(open(p, encoding="utf-8"))
 for name, out in ((pre, f"data/{pc}.doc_plain.json"), ("law", "data/extra.plain.json")):
     d = J(out) if os.path.exists(out) else {}
     for f in sorted(glob.glob(f"cache/job/{name}*[0-9].json")):
+        if os.path.basename(f).count(".") > 1: continue  # 分批稿
         a = J(f); b = J(f.replace(".json", ".out.json"))
         assert set(a) == set(b), (f, set(a) ^ set(b))
         for k in a: assert len(a[k]) == len(b[k]) and all(x.strip() for x in b[k]), k
