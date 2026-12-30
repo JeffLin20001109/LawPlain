@@ -34,7 +34,7 @@ for f in sorted(glob.glob(f"cache/{pc}_*_[JCL].html"), key=lambda f: [int(x) for
             docs[key] = {"ty": ty, "id": k, "date": one(kv[dk]), "kind": tx, "text": text, "url": "https://law.moj.gov.tw" + url}; L.append(key)
         assert len(L) == len(re.findall("字號：", body)), f
     else:
-        body = h[h.index('id="pnLaw"'):]
+        body = re.sub(r"<br\s*/?>\s*(?=</div>)", "", h[h.index('id="pnLaw"'):])   # 有的條文結尾多一個 <br>
         for m in re.finditer(r'id="hlkName"[^>]*pcode=([A-Z]\d+)"[^>]*>(.*?)</a>|flno=([\d\-]+)"[^>]*>第[^<]*</a></div>\s*<div class="col-data">(.*?)</div></div>\s*</div>', body, re.S):
             if m.group(1): cur, name = m.group(1), one(m.group(2)); continue
             ls = [clean(x).strip() for x in re.findall(r'<div class="line-[^"]*">(.*?)</div>', m.group(4) + "</div>", re.S)]
