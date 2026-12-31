@@ -270,19 +270,20 @@ function history_(L){
   const H=L&&L.his;$('his').hidden=!H;if(!H||hisOf===L)return;hisOf=L;$('his').open=false;
   $('his').firstElementChild.textContent=`修改歷史（${H.items.length} 筆）`;
   const src=el('a','','全國法規資料庫沿革');src.href=H.source;src.target='_blank';src.rel='noopener';
-  const tip=el('p','tip','由新到舊，依官網沿革整理。點條號會跳到現行條文，不是修正前的舊條文。沒列施行日的，是官網沿革沒有寫。來源：');tip.append(src);
+  const tip=el('p','tip','由新到舊，依官網沿革整理。點條號會跳到現行條文，不是修正前的舊條文。沒列施行日的，是官網沿革沒有寫。'+(H.items.some(h=>h.old)?'整部重新修正之前的條號是當時的舊條號，和現行條文不一定對應，所以不能點。':'')+'來源：');tip.append(src);
   $('hisl').replaceChildren(tip,...H.items.map(h=>{
     const d=el('details','hv'),s=el('summary'),x=el('div');
     s.append(el('b','',h.ev[0].date),[...new Set(h.ev.flatMap(e=>[...e.do.map(o=>o[0]),...e.other.map(o=>o.slice(0,2))]))].join('、')+(h.ev.length>1?`（${h.ev.length} 道命令）`:''));
-    d.append(s,x);
+    d.append(s,x);if(h.old)x.append(el('p','tip','之後整部法律重新修正過，這裡是當時的條號，和現行條文不一定對應。'));
     h.ev.forEach(e=>{
       if(h.ev.length>1)x.append(el('p','at',e.date+' 公布'));
       const row=(k,f)=>{const r=el('div','hr'),v=el('div');f(v);r.append(el('b','',k),v);x.append(r)};
       e.do.forEach(([k,l])=>row(k,v=>{
         if(typeof l==='string')return v.append(l);
-        v.append('第 ');l.forEach((n,i)=>{if(i)v.append('、');n.split('～').forEach((m,j)=>{if(j)v.append('～');v.append(jumpBtn(m,L.pcode+'-'+m,L.pcode))})});v.append(' 條')}));
+        v.append('第 ');l.forEach((n,i)=>{if(i)v.append('、');n.split('～').forEach((m,j)=>{if(j)v.append('～');v.append(!h.old&&BYK.has(L.pcode+'-'+m)?jumpBtn(m,L.pcode+'-'+m,L.pcode):m)})});v.append(' 條')}));
       if(e.other.length)row('章節',v=>v.append(e.other.join('；')));
       if(e.eff.length)row('施行',v=>v.append(e.eff.join('；')));
+      (e.etc||[]).forEach(([k,t])=>row(k,v=>v.append(t)));
     });
     const r=el('details','raw');r.append(el('summary','','官網原文'),el('p','',h.raw));x.append(r);return d}));
 }
